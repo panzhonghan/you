@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>微信温馨提示</title>
+    <style>
+        .tip-box {
+            position: fixed;
+            padding: 20px 25px;
+            border-radius: 12px;
+            font-family: "微软雅黑", sans-serif;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 9999;
+            cursor: default;
+            transition: transform 0.2s ease;
+        }
+        .tip-box:hover {
+            transform: scale(1.05);
+        }
+        body {
+            margin: 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+        .info {
+            font-size: 15px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">🎐 温馨提示：已自动弹出小窗口<br>按【空格键】关闭所有窗口</div>
+
+    <script>
+        const tips = [
+            "多喝水哦~", "保持微笑呀", "每天都要元气满满",
+            "记得吃水果", "保持好心情", "好好爱自己", "我想你了",
+            "梦想成真", "期待下一次见面", "金榜题名",
+            "顺顺利利", "早点休息", "愿所有烦恼都消失",
+            "别熬夜", "今天过得开心嘛", "天冷了，多穿衣服"
+        ];
+
+        const bgColors = [
+            '#FFB6C1', '#87CEEB', '#ADD8E6', '#B0C4DE', '#B0E0E6',
+            '#E0FFFF', '#F0F8FF', '#F0FFFF', '#90EE90', '#E6E6FA',
+            '#FFFFE0', '#DDA0DD', '#FF7F50', '#FFE4C4', '#7FFFD4',
+            '#FFE4E1', '#F0FFF0', '#FFF0F5', '#FDF5E6'
+        ];
+
+        function createTipBox() {
+            const tipBox = document.createElement('div');
+            tipBox.className = 'tip-box';
+            const randomTip = tips[Math.floor(Math.random() * tips.length)];
+            const randomBg = bgColors[Math.floor(Math.random() * bgColors.length)];
+            tipBox.textContent = randomTip;
+            tipBox.style.backgroundColor = randomBg;
+
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const boxWidth = 200;
+            const boxHeight = 70;
+            const x = Math.floor(Math.random() * (screenWidth - boxWidth));
+            const y = Math.floor(Math.random() * (screenHeight - boxHeight));
+
+            tipBox.style.left = `${x}px`;
+            tipBox.style.top = `${y}px`;
+            document.body.appendChild(tipBox);
+            return tipBox;
+        }
+
+        const tipBoxes = [];
+        for (let i = 0; i < 50; i++) { // 微信端优化为50个，避免过度卡顿
+            setTimeout(() => {
+                const box = createTipBox();
+                tipBoxes.push(box);
+            }, i * 10);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                tipBoxes.forEach(box => box.remove());
+                document.querySelector('.info').textContent = "✅ 所有窗口已关闭！";
+            }
+        });
+    </script>
+</body>
+</html>
